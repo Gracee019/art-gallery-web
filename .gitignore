@@ -1,0 +1,15 @@
+# File upload pengguna (kecuali .gitkeep)
+uploads/profiles/*
+!uploads/profiles/.gitkeep
+uploads/galeri/*
+!uploads/galeri/.gitkeep
+uploads/artikel/*
+!uploads/artikel/.gitkeep
+
+# Konfigurasi lokal & editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
