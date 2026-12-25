@@ -1,3 +1,7 @@
+# Konfigurasi sensitif hosting (jangan pernah di-push ke GitHub)
+config/database.local.php
+.env
+
 # File upload pengguna (kecuali .gitkeep)
 uploads/profiles/*
 !uploads/profiles/.gitkeep
@@ -7,7 +11,6 @@ uploads/artikel/*
 !uploads/artikel/.gitkeep
 
 # Konfigurasi lokal & editor
-.env
 .DS_Store
 Thumbs.db
 .vscode/

@@ -1,13 +1,31 @@
 <?php
-// === KONFIGURASI KONEKSI DATABASE MYSQL (PDO) ===
+// === KONFIGURASI KONEKSI DATABASE MYSQL (LOKAL & DEPLOY HOSTING) ===
 declare(strict_types=1);
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3306');
-define('DB_NAME', 'db_galeri_seni');
-define('DB_USER', 'gallery_user');
-define('DB_PASS', 'gallery_pass123');
-define('DB_CHARSET', 'utf8mb4');
+// === OPSIONAL: MUAT KONFIGURASI HOSTING JIKA ADA (TIDAK DI-COMMIT KE GITHUB) ===
+$localConfig = __DIR__ . '/database.local.php';
+if (is_file($localConfig)) {
+    require_once $localConfig;
+}
+
+if (!defined('DB_HOST')) {
+    define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+}
+if (!defined('DB_PORT')) {
+    define('DB_PORT', getenv('DB_PORT') ?: '3306');
+}
+if (!defined('DB_NAME')) {
+    define('DB_NAME', getenv('DB_NAME') ?: 'db_galeri_seni');
+}
+if (!defined('DB_USER')) {
+    define('DB_USER', getenv('DB_USER') ?: 'gallery_user');
+}
+if (!defined('DB_PASS')) {
+    define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'gallery_pass123');
+}
+if (!defined('DB_CHARSET')) {
+    define('DB_CHARSET', 'utf8mb4');
+}
 
 /**
  * Mengembalikan instance PDO tunggal (Singleton) untuk seluruh aplikasi.
